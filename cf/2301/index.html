@@ -26,7 +26,7 @@
 <meta property="og:description" content="E(最短路)">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-29T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-29T18:19:36.650Z">
+<meta property="article:modified_time" content="2026-12-30T15:58:52.511Z">
 <meta property="article:author" content="Xiao Ye">
 <meta property="article:tag" content="图论">
 <meta property="article:tag" content="最短路">
@@ -140,7 +140,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#E-Mooclear-War"><span class="nav-text">E. Mooclear War</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8D%A1%E4%BD%8F%E7%82%B9"><span class="nav-text">卡住点</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%A2%98%E8%A7%A3"><span class="nav-text">题解</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%A3%E7%A0%81"><span class="nav-text">代码</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#E-Mooclear-War"><span class="nav-text">E. Mooclear War</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8D%A1%E4%BD%8F%E7%82%B9"><span class="nav-text">卡住点</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%A2%98%E8%A7%A3"><span class="nav-text">题解</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%A3%E7%A0%81"><span class="nav-text">代码</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#F-Prefix-Pandemonium"><span class="nav-text">F. Prefix Pandemonium</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%88%91%E6%83%B3%E7%9A%84%E6%98%AF"><span class="nav-text">我想的是</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%A2%98%E8%A7%A3-1"><span class="nav-text">题解</span></a></li></ol></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -246,7 +246,7 @@
       <span class="post-meta-item-text">發表於</span>
       
 
-      <time title="創建時間：2026-12-30 00:00:00 / 修改時間：02:19:36" itemprop="dateCreated datePublished" datetime="2026-12-30T00:00:00+08:00">2026-12-30</time>
+      <time title="創建時間：2026-12-30 00:00:00 / 修改時間：23:58:52" itemprop="dateCreated datePublished" datetime="2026-12-30T00:00:00+08:00">2026-12-30</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -279,14 +279,14 @@
         <i class="far fa-file-word"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>529</span>
+      <span>1.6k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>2 分鐘</span>
+      <span>5 分鐘</span>
     </span>
 </div>
 
@@ -315,7 +315,70 @@
 <p>因此有松弛式(u-&gt;v)：</p>
 <p>$$<br>f_v &#x3D; \min( \max(M-a_v,\ f_u+1))<br>$$</p>
 <p>这个也保证了u-&gt;v的确能dij, 满足最短路形式的转移，用优先队列做 Dijkstra 即可求出所有 $f_v$ 的最小值，最终答案为 $\max f_v$。</p>
-<h3 id="代码"><a href="#代码" class="headerlink" title="代码"></a>代码</h3><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;bits/stdc++.h&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"><span class="keyword">typedef</span> <span class="type">long</span> <span class="type">long</span> ll;</span><br><span class="line"><span class="type">const</span> ll INF=<span class="number">0x3f3f3f3f&#x27;3f3f3f3f</span>;</span><br><span class="line"><span class="meta">#<span class="keyword">define</span> rep(i,a,n) for(ll i=(a);i&lt;(ll)(n);i++)</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> per(i,a,n) for(ll i=(n);i--&gt;(ll)(a);)</span></span><br><span class="line"><span class="function">ll <span class="title">read</span><span class="params">()</span></span>&#123;ll r;<span class="built_in">scanf</span>(<span class="string">&quot;%lld&quot;</span>,&amp;r);<span class="keyword">return</span> r;&#125;</span><br><span class="line"></span><br><span class="line"><span class="type">int</span> n;</span><br><span class="line">ll d[<span class="number">200010</span>];</span><br><span class="line">vector&lt;<span class="type">int</span>&gt; g[<span class="number">200010</span>];</span><br><span class="line">ll a[<span class="number">200010</span>];</span><br><span class="line">ll ans = <span class="number">0</span>;</span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">w</span><span class="params">()</span></span>&#123;</span><br><span class="line">  n = <span class="built_in">read</span>();</span><br><span class="line">  <span class="type">int</span> m=<span class="built_in">read</span>();</span><br><span class="line">  <span class="built_in">rep</span>(i,<span class="number">0</span>,n) g[i]=&#123;&#125;;</span><br><span class="line">  <span class="built_in">rep</span>(i,<span class="number">0</span>,n) d[i]=INF;</span><br><span class="line">  <span class="built_in">rep</span>(i,<span class="number">0</span>,n) a[i] = <span class="built_in">read</span>();</span><br><span class="line">  <span class="built_in">rep</span>(i,<span class="number">0</span>,m) &#123;</span><br><span class="line">    <span class="type">int</span> u =<span class="built_in">read</span>()<span class="number">-1</span>;</span><br><span class="line">    <span class="type">int</span> v =<span class="built_in">read</span>()<span class="number">-1</span>;</span><br><span class="line">    g[u].<span class="built_in">push_back</span>(v);  </span><br><span class="line">    g[v].<span class="built_in">push_back</span>(u);  </span><br><span class="line">  &#125;</span><br><span class="line">  ll mx = a[<span class="number">0</span>];</span><br><span class="line">  <span class="built_in">rep</span>(i,<span class="number">0</span>,n) mx=<span class="built_in">max</span>(mx,a[i]);</span><br><span class="line">  priority_queue&lt;pair&lt;ll,<span class="type">int</span>&gt;, vector&lt;pair&lt;ll,<span class="type">int</span>&gt;&gt;, greater&lt;&gt;&gt; pq;</span><br><span class="line">  <span class="built_in">rep</span>(i,<span class="number">0</span>,n) <span class="keyword">if</span>(mx==a[i])&#123;</span><br><span class="line">    d[i] = <span class="number">0</span>;</span><br><span class="line">    pq.<span class="built_in">push</span>(&#123;<span class="number">0</span>,i&#125;);</span><br><span class="line">  &#125;</span><br><span class="line">  <span class="keyword">while</span>(pq.<span class="built_in">size</span>()) &#123;</span><br><span class="line">    <span class="keyword">auto</span> [du,u] = pq.<span class="built_in">top</span>();</span><br><span class="line">    pq.<span class="built_in">pop</span>();</span><br><span class="line">    <span class="keyword">if</span>(du != d[u]) <span class="keyword">continue</span>;</span><br><span class="line">    <span class="keyword">for</span>(<span class="keyword">auto</span> v:g[u]) &#123; <span class="comment">// u -&gt; v</span></span><br><span class="line">      ll newv = <span class="built_in">max</span>(mx - a[v], du<span class="number">+1</span>); <span class="comment">// 受限于深度，或者 距离</span></span><br><span class="line">      <span class="keyword">if</span>(newv &lt; d[v])&#123;</span><br><span class="line">        d[v] = newv;</span><br><span class="line">        pq.<span class="built_in">push</span>(&#123;newv,v&#125;);</span><br><span class="line">      &#125;</span><br><span class="line">    &#125;</span><br><span class="line">  &#125;</span><br><span class="line">  ll ans = <span class="number">0</span>;</span><br><span class="line">  <span class="built_in">rep</span>(i,<span class="number">0</span>,n) ans = <span class="built_in">max</span>(ans, d[i]);</span><br><span class="line">  <span class="built_in">printf</span>(<span class="string">&quot;%lld\n&quot;</span>,ans);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span>&#123;</span><br><span class="line">  ios_base::<span class="built_in">sync_with_stdio</span>(<span class="literal">false</span>); cin.<span class="built_in">tie</span>(<span class="number">0</span>);</span><br><span class="line">  <span class="type">int</span> t = <span class="built_in">read</span>();</span><br><span class="line">  <span class="keyword">while</span>(t--) <span class="built_in">w</span>();</span><br><span class="line">  <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h3 id="代码"><a href="#代码" class="headerlink" title="代码"></a>代码</h3><p><a target="_blank" rel="noopener" href="https://codeforces.com/contest/2301/submission/404074229">https://codeforces.com/contest/2301/submission/404074229</a></p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;bits/stdc++.h&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"><span class="keyword">typedef</span> <span class="type">long</span> <span class="type">long</span> ll;</span><br><span class="line"><span class="type">const</span> ll INF=<span class="number">0x3f3f3f3f&#x27;3f3f3f3f</span>;</span><br><span class="line"><span class="meta">#<span class="keyword">define</span> rep(i,a,n) for(ll i=(a);i&lt;(ll)(n);i++)</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> per(i,a,n) for(ll i=(n);i--&gt;(ll)(a);)</span></span><br><span class="line"><span class="function">ll <span class="title">read</span><span class="params">()</span></span>&#123;ll r;<span class="built_in">scanf</span>(<span class="string">&quot;%lld&quot;</span>,&amp;r);<span class="keyword">return</span> r;&#125;</span><br><span class="line"></span><br><span class="line"><span class="type">int</span> n;</span><br><span class="line">ll d[<span class="number">200010</span>];</span><br><span class="line">vector&lt;<span class="type">int</span>&gt; g[<span class="number">200010</span>];</span><br><span class="line">ll a[<span class="number">200010</span>];</span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">w</span><span class="params">()</span></span>&#123;</span><br><span class="line">  n = <span class="built_in">read</span>();</span><br><span class="line">  <span class="type">int</span> m=<span class="built_in">read</span>();</span><br><span class="line">  <span class="built_in">rep</span>(i,<span class="number">0</span>,n) g[i]=&#123;&#125;;</span><br><span class="line">  <span class="built_in">rep</span>(i,<span class="number">0</span>,n) d[i]=INF;</span><br><span class="line">  <span class="built_in">rep</span>(i,<span class="number">0</span>,n) a[i] = <span class="built_in">read</span>();</span><br><span class="line">  <span class="built_in">rep</span>(i,<span class="number">0</span>,m) &#123;</span><br><span class="line">    <span class="type">int</span> u =<span class="built_in">read</span>()<span class="number">-1</span>;</span><br><span class="line">    <span class="type">int</span> v =<span class="built_in">read</span>()<span class="number">-1</span>;</span><br><span class="line">    g[u].<span class="built_in">push_back</span>(v);  </span><br><span class="line">    g[v].<span class="built_in">push_back</span>(u);  </span><br><span class="line">  &#125;</span><br><span class="line">  ll mx = a[<span class="number">0</span>];</span><br><span class="line">  <span class="built_in">rep</span>(i,<span class="number">0</span>,n) mx=<span class="built_in">max</span>(mx,a[i]);</span><br><span class="line">  priority_queue&lt;pair&lt;ll,<span class="type">int</span>&gt;, vector&lt;pair&lt;ll,<span class="type">int</span>&gt;&gt;, greater&lt;&gt;&gt; pq;</span><br><span class="line">  <span class="built_in">rep</span>(i,<span class="number">0</span>,n) <span class="keyword">if</span>(mx==a[i])&#123;</span><br><span class="line">    d[i] = <span class="number">0</span>;</span><br><span class="line">    pq.<span class="built_in">push</span>(&#123;<span class="number">0</span>,i&#125;);</span><br><span class="line">  &#125;</span><br><span class="line">  <span class="keyword">while</span>(pq.<span class="built_in">size</span>()) &#123;</span><br><span class="line">    <span class="keyword">auto</span> [du,u] = pq.<span class="built_in">top</span>();</span><br><span class="line">    pq.<span class="built_in">pop</span>();</span><br><span class="line">    <span class="keyword">if</span>(du != d[u]) <span class="keyword">continue</span>;</span><br><span class="line">    <span class="keyword">for</span>(<span class="keyword">auto</span> v:g[u]) &#123; <span class="comment">// u -&gt; v</span></span><br><span class="line">      ll newv = <span class="built_in">max</span>(mx - a[v], du<span class="number">+1</span>); <span class="comment">// 受限于深度，或者 距离</span></span><br><span class="line">      <span class="keyword">if</span>(newv &lt; d[v])&#123;</span><br><span class="line">        d[v] = newv;</span><br><span class="line">        pq.<span class="built_in">push</span>(&#123;newv,v&#125;);</span><br><span class="line">      &#125;</span><br><span class="line">    &#125;</span><br><span class="line">  &#125;</span><br><span class="line">  ll ans = <span class="number">0</span>;</span><br><span class="line">  <span class="built_in">rep</span>(i,<span class="number">0</span>,n) ans = <span class="built_in">max</span>(ans, d[i]);</span><br><span class="line">  <span class="built_in">printf</span>(<span class="string">&quot;%lld\n&quot;</span>,ans);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span>&#123;</span><br><span class="line">  ios_base::<span class="built_in">sync_with_stdio</span>(<span class="literal">false</span>); cin.<span class="built_in">tie</span>(<span class="number">0</span>);</span><br><span class="line">  <span class="type">int</span> t = <span class="built_in">read</span>();</span><br><span class="line">  <span class="keyword">while</span>(t--) <span class="built_in">w</span>();</span><br><span class="line">  <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h2 id="F-Prefix-Pandemonium"><a href="#F-Prefix-Pandemonium" class="headerlink" title="F. Prefix Pandemonium"></a>F. Prefix Pandemonium</h2><p>MOD &#x3D;998244353</p>
+<p>k(2000)个数字 [1,m(&lt;MOD)], 划分成顺序的 n(&lt;&#x3D;k)个非空有序组（组之间有序，组内也有序）</p>
+<p>使得 所有k个前缀和 两两不等的方案数 mod MOD </p>
+<h3 id="我想的是"><a href="#我想的是" class="headerlink" title="我想的是"></a>我想的是</h3><p>先 n &#x3D;&#x3D; k , 然后 如果k变成 n+1了</p>
+<p>最开始就是 binom(m,n) * n!</p>
+<p>然后 是 增加数， 从最小的增加，要做到不碰撞，它和最大的差距小于m，所以就是 m - 剩余 &#x3D; m - (n-1)</p>
+<p>从第二个数 增加， m-剩余 &#x3D; m - (n-2)</p>
+<p>这样 变化</p>
+<hr>
+<p>这样能算 k&#x3D;&#x3D;n+1了。 但是 这样转移以后</p>
+<p>新的 n个值 间距 没法保证 在 m范围内，就没有上面的推导了？</p>
+<p>中间每个的状态变得似乎重要？那这样状态数就不够了</p>
+<p>而且 这个增长还有问题是，如果按照这个方法移动，</p>
+<ul>
+<li>最小的可能不增长了，而其它的继续增长</li>
+<li>另一个是 增长前的顺序和增长后的顺序 是 不同的</li>
+</ul>
+<hr>
+<p>我想过锁定一些，但是 我没有想到 锁定个数 和 “值的间距问题”之间的关系</p>
+<h3 id="题解-1"><a href="#题解-1" class="headerlink" title="题解"></a>题解</h3><p>提示 1</p>
+<ul>
+<li>尝试构造性计数。是否存在某种顺序，使得我们按它添加元素时，合法选择的数量是可以预知的？</li>
+</ul>
+<p>提示 2</p>
+<ul>
+<li>假设我们反复向”当前和最小”的那个数组追加一个元素，同时保持所有前缀和互不相同。关于各数组的和，有什么不变量成立？</li>
+</ul>
+<p>提示 3</p>
+<ul>
+<li>利用这个不变量，下一个元素有多少种合法选择？如果允许把某个数组声明为”已完成”而不是继续追加它，情况又如何？</li>
+</ul>
+<p>提示 4</p>
+<ul>
+<li>令 dp[i][r] 表示放置 i 个元素、恰好有 r 个数组”未完成”的方案数。</li>
+</ul>
+<hr>
+<p>我们不逐个构造数组，而是通过向所有 n 个数组追加元素的方式同时构造它们。在任何时刻，我们都可以声明某个数组已经完成、不再向它追加元素。这样的数组称为已完成（finished），其余所有数组称为未完成（unfinished）。</p>
+<p>建立一个 DP 数组，其中 dp[i][r] 表示已放置 i 个总元素、恰好有 r 个数组未完成的方案数。首先，每个数组都必须获得一个元素。这些首元素本身就是前缀和，因此它们必须都是 1 到 m 之间互不相同的数。于是</p>
+<p>$dp[n][n] &#x3D; m · (m − 1) · … · (m − n + 1)$</p>
+<p>&#x2F;&#x2F; 我的初始状态也是想的这个，</p>
+<p>现在考虑状态 dp[i][r]。我们考察 <strong>当前和最小的那个未完成数组</strong>。有两种选择：</p>
+<ul>
+<li>杀死（kill）该数组（将其声明为已完成）。</li>
+<li>再追加一个元素。</li>
+</ul>
+<p>注意，这种构造顺序维持了如下不变量：未完成数组的最大和与最小和之差至多为 m。该不变量初始时成立，并且由于我们只会把最小的和增加至多 m、或把它从考虑中移除，因而得以保持。</p>
+<ul>
+<li><p>杀死该数组：未完成的数组数量减 1。<br>dp[i][r − 1] +&#x3D; dp[i][r]</p>
+</li>
+<li><p>再追加一个元素：设 s 为所选数组的当前和。新的前缀和必须落在 [s + 1, s + m] 内。由不变量可知，其余 r − 1 个未完成数组的当前和都落在这一区间内。由于这 r − 1 个和互不相同，它们恰好挡住了 r − 1 个可能的取值。因此，对于下一个元素有 m − r + 1 种合法选择。</p>
+</li>
+<li><p>dp[i + 1][r] +&#x3D; dp[i][r] · (m − r + 1)</p>
+<ul>
+<li>等一下，好有道理，我怎么没想到，这 小学的比大小， 最小的增加以后，一定还是满足 最大最小之差不超过m ！！！！！！！ <ul>
+<li>不是 这个 这么显然 我没想到，卧槽了，我真是操了。关键tmd不是我没向这个方向想。而是 我就是明确的想的是 “我要想最小的增加一个元素，但是增加以后可能导致  最大最小间距超过m”, 我真是操了。我是什么品种的傻逼卧槽了啊。</li>
+<li>好不是分数紧缩了，是我纯傻逼</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
 
     </div>
 
@@ -391,13 +454,13 @@
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">601k</span>
+    <span title="總字數">602k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">33:24</span>
+    <span title="所需總閱讀時間">33:27</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 強力驅動
